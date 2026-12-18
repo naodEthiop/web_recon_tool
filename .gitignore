@@ -1,0 +1,17 @@
+# Build output
+/web_recon_tool
+/web_recon
+*.exe
+
+# Generated reports
+*_report.md
+
+# Editor / OS files
+.idea/
+.vscode/
+.DS_Store
+
+# Local environment
+.env
+.env*
+*.env
