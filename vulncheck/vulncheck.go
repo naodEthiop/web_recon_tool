@@ -9,7 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"strings"
-	"web_Recon_tool/shodan"
+	"github.com/naodEthiop/web_recon_tool/shodan"
 )
 
 // Vulnerability represents a detected vulnerability on a specific port.

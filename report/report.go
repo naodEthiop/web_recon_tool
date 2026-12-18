@@ -2,10 +2,10 @@ package report
 
 import (
 	"fmt"
+	"github.com/naodEthiop/web_recon_tool/portscanner"
+	"github.com/naodEthiop/web_recon_tool/subdomain"
+	"github.com/naodEthiop/web_recon_tool/vulncheck"
 	"os"
-	"web_Recon_tool/portscanner"
-	"web_Recon_tool/subdomain"
-	"web_Recon_tool/vulncheck"
 )
 
 // DirectoryReport holds the discovered directories information.

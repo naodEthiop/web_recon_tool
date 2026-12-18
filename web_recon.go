@@ -7,12 +7,12 @@ import (
 	"github.com/fatih/color"
 	"os"
 	"time"
-	"web_Recon_tool/directory"
-	"web_Recon_tool/httpcheck"
-	"web_Recon_tool/portscanner"
-	"web_Recon_tool/report"
-	"web_Recon_tool/subdomain"
-	"web_Recon_tool/vulncheck"
+	"github.com/naodEthiop/web_recon_tool/directory"
+	"github.com/naodEthiop/web_recon_tool/httpcheck"
+	"github.com/naodEthiop/web_recon_tool/portscanner"
+	"github.com/naodEthiop/web_recon_tool/report"
+	"github.com/naodEthiop/web_recon_tool/subdomain"
+	"github.com/naodEthiop/web_recon_tool/vulncheck"
 )
 
 // Display banner
@@ -20,7 +20,7 @@ func displayBanner() {
 	banner := figure.NewColorFigure("Web Recon Tool", "cyberlarge", "cyan", true)
 	color.Cyan("------------------------------------------------------------------------------------------------")
 	banner.Print()
-	color.Green("                                                                      CODED BY: NAOD-ETHIOP & YNEBEB DAGNE")
+	color.Green("                                                                      CODED BY: NAOD-ETHIOP")
 	color.Cyan("------------------------------------------------------------------------------------------------")
 }
 
