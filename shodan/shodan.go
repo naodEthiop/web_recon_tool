@@ -4,9 +4,10 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/fatih/color"
-	"io/ioutil"
+	"io"
 	"net"
 	"net/http"
+	"strings"
 )
 
 const baseURL = "https://api.shodan.io"
@@ -26,7 +27,7 @@ func FetchHostInfo(apiKey, targetIP string) (*ShodanHost, error) {
 
 	resp, err := http.Get(url)
 	if err != nil {
-		return nil, fmt.Errorf("failed to make request: %v", err)
+		return nil, fmt.Errorf("failed to make request: %s", redactKey(err.Error(), apiKey))
 	}
 	defer resp.Body.Close()
 
@@ -34,7 +35,7 @@ func FetchHostInfo(apiKey, targetIP string) (*ShodanHost, error) {
 		return nil, fmt.Errorf("received non-200 response: %s", resp.Status)
 	}
 
-	body, err := ioutil.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read response: %v", err)
 	}
@@ -97,4 +98,13 @@ func GetShodanInfo(apiKey, target string) (*ShodanHost, error) {
 	}
 
 	return hostInfo, nil
+}
+
+// redactKey replaces every occurrence of the API key in s with "***",
+// so the key never appears in printed or logged errors.
+func redactKey(s, apiKey string) string {
+	if apiKey == "" {
+		return s
+	}
+	return strings.ReplaceAll(s, apiKey, "***")
 }

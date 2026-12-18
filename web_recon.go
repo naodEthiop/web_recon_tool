@@ -5,14 +5,14 @@ import (
 	"github.com/briandowns/spinner"
 	"github.com/common-nighthawk/go-figure"
 	"github.com/fatih/color"
-	"os"
-	"time"
 	"github.com/naodEthiop/web_recon_tool/directory"
 	"github.com/naodEthiop/web_recon_tool/httpcheck"
 	"github.com/naodEthiop/web_recon_tool/portscanner"
 	"github.com/naodEthiop/web_recon_tool/report"
 	"github.com/naodEthiop/web_recon_tool/subdomain"
 	"github.com/naodEthiop/web_recon_tool/vulncheck"
+	"os"
+	"time"
 )
 
 // Display banner
@@ -102,10 +102,10 @@ func handleVulnCheck(target string) {
 func main() {
 
 	port := os.Getenv("PORT")
-    if port == "" {
-        port = "8080"
-    }
-	
+	if port == "" {
+		port = "8080"
+	}
+
 	displayBanner()
 
 	if len(os.Args) < 2 {
@@ -119,7 +119,17 @@ func main() {
 	host := modeFlag.String("host", "", "Target host for recon in mode")
 
 	command := os.Args[1]
-	target := os.Args[2]
+
+	if command == "help" || command == "--help" {
+		displayUsage()
+		os.Exit(0)
+	}
+
+	// Commands that need a target check os.Args length in their case below.
+	target := ""
+	if len(os.Args) > 2 {
+		target = os.Args[2]
+	}
 
 	switch command {
 	case "subdomain":
