@@ -1,4 +1,4 @@
-module web_Recon_tool
+module github.com/naodEthiop/web_recon_tool
 
 go 1.20
 
